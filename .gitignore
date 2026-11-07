@@ -1,5 +1,6 @@
 .DS_Store
 *.backup
+node_modules/
 .gz-visual/
 .gz-smoke/
 .gz-dbg/
