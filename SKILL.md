@@ -634,3 +634,9 @@ guizang-ppt-skill/
 - 当代设计:Acne Studios / Off-White / IKEA / Beck Design
 
 可以把它们当做风格锚点。
+
+---
+
+## 交付约定
+
+成品必须写进 `out/` 目录，过程稿不算交付物。
