@@ -232,6 +232,8 @@ cp "<SKILL_ROOT>/assets/template-swiss.html" "项目/XXX/ppt/index.html"
 
 #### 3.P · 同步生成演讲备注（正式演讲必做）
 
+两套模板默认保留浏览器自动保存和可选的 HTML 写回功能。填写 `SPEAKER_NOTES` 时保留相邻的 `#ppt-portable-notes` 数据块。用户需要让修改随文件复制时，提示在 Chrome / Edge 打开本地 HTML，在演讲者视图点击「连接源文件」并授权。
+
 先读 `references/presenter-mode.md`。每个 `<section class="slide ...">` 必须写唯一且稳定的 `data-slide-id`,再按同样顺序生成一条 `SPEAKER_NOTES` 记录。备注按页面 ID 存储,不要用数组下标或页码作为持久化键,否则页面重排后用户在演讲者视图里改过的备注会串页。
 
 内容分工:
