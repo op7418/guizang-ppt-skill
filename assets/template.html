@@ -761,7 +761,10 @@
   .ppt-preview-stack.is-overview>.ppt-stage-card{display:none}.ppt-presenter-overview{grid-row:1/-1;display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0}.ppt-presenter-overview[hidden]{display:none}.ppt-overview-head{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid #292d34}.ppt-overview-head strong{font-size:15px}.ppt-overview-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;align-content:start;overflow:auto;padding:14px}.ppt-overview-page{appearance:none;min-height:112px;display:grid;grid-template-rows:auto 1fr auto;gap:12px;padding:13px;border:1px solid #343943;border-radius:10px;background:#111318;color:#eef1f4;text-align:left;cursor:pointer}.ppt-overview-page:hover{background:#1d2128;border-color:#636b78}.ppt-overview-page.is-current{border-color:#84a8ff;box-shadow:inset 0 0 0 1px #84a8ff}.ppt-overview-page-no{color:#8f97a3;font:600 12px/1 var(--mono,monospace)}.ppt-overview-page-title{font-size:14px;font-weight:650;line-height:1.35}.ppt-overview-page-meta{display:flex;justify-content:space-between;gap:8px;color:#7f8793;font-size:11px}
   .ppt-notes-card{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0}.ppt-notes-head{padding:16px 18px;border-bottom:1px solid #292d34}.ppt-notes-label{margin-bottom:6px;color:#848c98;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}.ppt-notes-title{font-size:21px;font-weight:680;line-height:1.32}.ppt-purpose-block{margin-top:14px;padding:11px 12px;border-left:3px solid #84a8ff;background:#111318}.ppt-purpose-copy{color:#c9ced6;font-size:14px;line-height:1.55}.ppt-notes-draft-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:15px;padding-top:13px;border-top:1px solid #2d3139}.ppt-notes-draft-head .ppt-notes-label{margin:0 0 4px}.ppt-note-meta{color:#8f97a3;font-size:12px}
   .ppt-notes-tools{display:flex;align-items:center;gap:6px}.ppt-notes-tools .ppt-ui-btn{padding:7px 9px}.ppt-note-editor{width:100%;height:100%;min-height:0;resize:none;border:0;outline:0;background:#171a20;color:#edf0f3;padding:18px;font:400 var(--ppt-note-size,17px)/1.72 Inter,"Noto Sans SC",sans-serif}.ppt-note-editor:focus{box-shadow:inset 0 0 0 1px #3d4654}
-  .ppt-saved{color:#72df99;white-space:nowrap}.ppt-presenter-bottom{display:grid;grid-template-columns:minmax(330px,1fr) auto minmax(110px,1fr);align-items:center;gap:20px;padding:12px 24px;border-top:1px solid #2b2e35;background:#15181d}
+  .ppt-file-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;font-size:12px;line-height:1.45}
+  .ppt-file-row .ppt-ui-btn{flex:none;font-size:12px;padding:5px 10px}
+  #ppt-connect-file[hidden]{display:none}
+  .ppt-presenter-bottom{display:grid;grid-template-columns:minmax(330px,1fr) auto minmax(110px,1fr);align-items:center;gap:20px;padding:12px 24px;border-top:1px solid #2b2e35;background:#15181d}
   .ppt-time-dashboard{display:flex;align-items:stretch;min-width:0}.ppt-time-stat{min-width:90px;display:grid;align-content:center;gap:4px;padding:0 16px}.ppt-time-stat:first-child{padding-left:0}.ppt-time-stat+.ppt-time-stat{border-left:1px solid #343943}.ppt-time-label{color:#89919d;font-size:11px;font-weight:700;letter-spacing:.1em}.ppt-time-value{color:#f7f8fa;font:650 23px/1 var(--mono,monospace);font-variant-numeric:tabular-nums}.ppt-time-hint{color:#747c88;font-size:11px;white-space:nowrap}.ppt-time-stat.is-over .ppt-time-label,.ppt-time-stat.is-over .ppt-time-value{color:#ff8a90}.ppt-time-stat.is-remaining .ppt-time-value{color:#72df99}
   .ppt-control-stack{display:grid;gap:7px;justify-items:center}.ppt-controls,.ppt-session-actions{display:flex;align-items:center;justify-content:center;gap:7px}.ppt-controls .ppt-ui-btn,.ppt-session-actions .ppt-ui-btn{min-width:68px}.ppt-session-actions{padding-top:7px;border-top:1px solid #343943}.ppt-rehearsal-on{color:#ff8a90}.ppt-page-state{text-align:right}.ppt-page-state strong{display:block;color:#fff;font-size:17px;margin-bottom:5px}.ppt-page-state span{color:#8f97a3;font:600 13px/1 var(--mono,monospace)}.ppt-auto-state{display:inline-flex;align-items:center;gap:6px;border-radius:999px}.ppt-auto-state.is-on{color:#72df99;border-color:rgba(114,223,153,.45);background:rgba(114,223,153,.08)}.ppt-auto-state.is-paused{color:#f0c766;border-color:rgba(240,199,102,.42);background:rgba(240,199,102,.08)}
   #ppt-presenter[data-layout="slides"] .ppt-presenter-main{grid-template-columns:minmax(0,2.15fr) minmax(260px,.58fr)}#ppt-presenter[data-layout="notes"] .ppt-presenter-main{grid-template-columns:minmax(0,1.15fr) minmax(380px,1fr)}
@@ -1069,6 +1072,7 @@
 <div id="nav"></div>
 
 <!-- 演讲备注：每页一条，id 必须与 section[data-slide-id] 一致。见 references/presenter-mode.md -->
+<script type="application/json" id="ppt-portable-notes">{"revision":0,"notes":{}}</script>
 <script>
 const SPEAKER_NOTES = [
   /* {
@@ -1530,7 +1534,7 @@ window.__pptPresenter=(()=>{
   const storageKey=name=>`guizang-ppt-${name}:${location.pathname}`;
   let mode='deck',session=query.get('session')||Math.random().toString(36).slice(2),audienceWindow=null;
   let channel=null,transportReady=false,popupBlocked=false,audienceOpenedAt=0,lastAckAt=0,lastAckIndex=-1,lastAckSeq=-1,seq=0,lastPingAt=0;
-  let renderedNoteId='',saveTimer=0,noteSize=Number(localStorage.getItem('guizang-ppt-note-size')||17),presenterFrameObserver=null;
+  let renderedNoteId='',noteSize=Number(localStorage.getItem('guizang-ppt-note-size')||17),presenterFrameObserver=null;
   let elapsed=0,timerRunning=false,timerStartedAt=0,timedSlideIndex=idx,slideTimerStartedAt=0,slideElapsed=Array(total).fill(0);
   let rehearsalActive=false,presenterOverviewOn=false,lowPowerBeforePresenter=window.__lowPowerMode;
   let layoutMode=localStorage.getItem(storageKey('layout'))||'balanced';
@@ -1563,16 +1567,143 @@ window.__pptPresenter=(()=>{
     return parts.join('\n\n')||'—';
   }
   function noteStorageKey(id){return `guizang-ppt-note:${location.pathname}:${id}`;}
-  function loadNoteValue(id,i,n){
-    const saved=localStorage.getItem(noteStorageKey(id));
-    if(saved!==null)return saved;
-    const prefix=window.__PPT_LEGACY_NOTE_KEY__;
-    if(prefix){
-      const legacy=localStorage.getItem(`${prefix}:${i}`);
-      if(legacy!==null){localStorage.setItem(noteStorageKey(id),legacy);return legacy;}
+  // Only the presenter mounts this adapter. Never serialize the live presentation DOM.
+  const noteFile=(()=>{
+    const block=document.getElementById('ppt-portable-notes');
+    const start='<scr'+'ipt type="application/json" id="ppt-portable-notes">';
+    const end='</scr'+'ipt>';
+    let embedded=JSON.parse(block.textContent), handle=null, source='', timer=0;
+    let busy=false, choosing=false, error='', status, button;
+    const drafts=new Map(), failed=new Set();
+    const fileName=()=>decodeURIComponent(location.pathname.split('/').pop());
+    const supported=location.protocol==='file:' && typeof window.showOpenFilePicker==='function';
+    const base=id=>Object.hasOwn(embedded.notes,id)?embedded.notes[id]:null;
+    const dirty=()=>Array.from(drafts).some(([id,text])=>text!==base(id));
+    function read(id,i,n){
+      if(drafts.has(id))return drafts.get(id);
+      try{
+        const key=noteStorageKey(id), raw=localStorage.getItem(key);
+        const record=JSON.parse(localStorage.getItem(key+':portable-v1')||'null');
+        // Restore unsynced edits only against the version they were made on.
+        if(record && record.base===base(id) && record.text===raw)return raw;
+        if(!record && !embedded.revision && raw!==null)return raw;
+        if(!embedded.revision && window.__PPT_LEGACY_NOTE_KEY__){
+          const legacy=localStorage.getItem(window.__PPT_LEGACY_NOTE_KEY__+':'+i);
+          if(legacy!==null){cache(id,legacy);return legacy;}
+        }
+      }catch{}
+      return base(id)??generatedNote(n);
     }
-    return generatedNote(n);
-  }
+    function cache(id,text){
+      try{
+        const key=noteStorageKey(id);
+        localStorage.setItem(key,text);
+        localStorage.setItem(key+':portable-v1',JSON.stringify({base:base(id),text}));
+        failed.delete(id);
+      }catch{failed.add(id);}
+    }
+    function paint(){
+      if(!status)return;
+      const writing=busy||(handle&&dirty());
+      button.hidden=!supported;
+      button.disabled=busy||choosing;
+      button.textContent=handle?'断开连接':error?'重新连接':'连接源文件';
+      button.title=handle?'断开后，备注将仅保存在当前浏览器中。':'连接当前 HTML 文件，自动将备注保存到文件中，复制或分享后仍可保留。';
+      let message='备注仅保存在浏览器', color='#ffcb80';
+      if(!supported)message=location.protocol==='file:'?'仅存浏览器，请使用 Chrome / Edge':'仅存浏览器，请用 Chrome / Edge 打开本地 HTML';
+      if(choosing)message='正在连接…';
+      if(handle){
+        message=writing?'正在写入 HTML…':'备注实时同步至 HTML';
+        color=writing?'#91caff':'#72df99';
+      }
+      if(error){message=error+'，仅存浏览器';color='#ff9292';}
+      if(failed.size){message=handle&&!writing?'已写入 HTML，浏览器保存失败':'浏览器保存失败，请勿关闭';color='#ff9292';}
+      status.textContent=message;
+      status.style.color=color;
+    }
+    function edit(){
+      const id=renderedNoteId,text=document.getElementById('ppt-note-editor').value;
+      drafts.set(id,text);
+      cache(id,text);
+      clearTimeout(timer);
+      if(handle)timer=setTimeout(flush,500);
+      paint();
+    }
+    function check(text){
+      // A different deck in another folder can also be called index.html.
+      const script=block.nextElementSibling.textContent.trim();
+      if(!text.replace(/\r\n?/g,'\n').includes(script))throw Error('演讲稿不匹配');
+      const pos=text.indexOf(start);
+      if(pos<0||text.indexOf(start,pos+1)!==-1)throw Error('文件不匹配');
+      const from=pos+start.length, to=text.indexOf(end,from);
+      if(to<0||text.slice(from,to)!==block.textContent)throw Error('文件版本已变，请刷新');
+      return {from,to};
+    }
+    async function flush(){
+      clearTimeout(timer);
+      if(!handle||busy||!dirty())return;
+      busy=true;paint();
+      let stream;
+      try{
+        const data={...embedded,revision:embedded.revision+1,notes:{...embedded.notes,...Object.fromEntries(drafts)}};
+        const json=JSON.stringify(data).replace(/</g,'\\u003c');
+        const {from,to}=check(source);
+        const next=source.slice(0,from)+json+source.slice(to);
+        stream=await handle.createWritable({mode:'exclusive'});
+        const current=await handle.getFile();
+        if(current.name!==fileName()||await current.text()!==source)throw Error('文件已变，请刷新');
+        await stream.write(next);
+        await stream.close();stream=null;
+        source=next;embedded=data;block.textContent=json;
+        for(const [id,text] of drafts){
+          try{
+            if(failed.has(id)||localStorage.getItem(noteStorageKey(id))===text)cache(id,text);
+          }catch{failed.add(id);}
+        }
+      }catch(e){
+        if(stream)try{await stream.abort();}catch{}
+        handle=null;source='';
+        error=e.message==='文件已变，请刷新'?e.message:'写入失败';
+      }finally{
+        busy=false;paint();
+        if(handle&&dirty())timer=setTimeout(flush,100);
+      }
+    }
+    async function connect(){
+      if(handle){handle=null;source='';paint();return;}
+      choosing=true;error='';paint();
+      try{
+        const [picked]=await window.showOpenFilePicker({multiple:false,types:[{description:'当前演示文稿',accept:{'text/html':['.html','.htm']}}]});
+        if(picked.name!==fileName())throw Error('请选择当前文件');
+        if(await picked.requestPermission({mode:'readwrite'})!=='granted')throw Error('未获写入权限');
+        const text=await (await picked.getFile()).text();
+        check(text);
+        handle=picked;source=text;
+        await flush();
+      }catch(e){
+        if(e.name!=='AbortError')error=e.name==='Error'?e.message:'无法连接，请重试';
+      }finally{choosing=false;paint();}
+    }
+    function mount(){
+      status=document.getElementById('ppt-saved');button=document.getElementById('ppt-connect-file');
+      for(let i=0;i<total;i++){
+        const id=slideId(i),n=noteAt(i),text=read(id,i,n);
+        if(text!==(base(id)??generatedNote(n)))drafts.set(id,text);
+      }
+      button.onclick=connect;
+      const editor=document.getElementById('ppt-note-editor');
+      editor.addEventListener('input',edit);
+      editor.addEventListener('blur',flush);
+      document.addEventListener('visibilitychange',()=>{if(document.hidden)flush();});
+      window.addEventListener('beforeunload',event=>{
+        if(busy||handle&&dirty()||failed.size&&dirty()){
+          event.preventDefault();event.returnValue=true;
+        }
+      });
+      paint();
+    }
+    return {mount,read,flush};
+  })();
   function frameUrl(targetMode,i){
     const url=new URL(location.href);url.hash='';
     url.searchParams.set('mode',targetMode);url.searchParams.set('session',session);url.searchParams.set('slide',String(i+1));
@@ -1707,7 +1838,7 @@ window.__pptPresenter=(()=>{
     document.body.insertAdjacentHTML('beforeend',`<div id="ppt-presenter" data-layout="${layoutMode}" aria-label="演讲者视图">
       <div class="ppt-presenter-top"><div><div class="ppt-presenter-brand">演讲者视图</div><div class="ppt-presenter-meta"><span id="ppt-plan"></span><span id="ppt-section" hidden></span></div></div><div class="ppt-presenter-meta"><span id="ppt-sync" class="ppt-sync" data-state="disconnected" title="表示观众页面的软件同步状态，不代表 HDMI 等物理线缆状态">观众屏 · 未连接</span><button id="ppt-auto-toggle" class="ppt-ui-btn ppt-auto-state" type="button">自动翻页 · 关闭</button><button id="ppt-preflight" class="ppt-ui-btn" type="button">检查</button><button id="ppt-settings" class="ppt-ui-btn" type="button">设置</button><button id="ppt-reopen" class="ppt-ui-btn" type="button">重新打开观众屏</button><button id="ppt-exit" class="ppt-ui-btn" type="button">退出</button></div></div>
       <div class="ppt-presenter-main"><div class="ppt-preview-stack"><div class="ppt-stage-card"><div class="ppt-stage-label"><span>当前页</span><span class="ppt-annotation-tools"><button id="ppt-grid" class="ppt-ui-btn ppt-grid-btn" type="button" aria-pressed="false" title="宫格选页（Esc）"><span class="ppt-grid-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>宫格</button><button class="ppt-ui-btn" data-ppt-tool="laser" type="button" title="激光笔（L）">激光</button><button class="ppt-ui-btn" data-ppt-tool="circle" type="button" title="圈选（C）">圈选</button><button id="ppt-ink-clear" class="ppt-ui-btn ppt-clear-btn" type="button" title="清除标记（X）">清除</button></span><span id="ppt-current-label"></span></div><div class="ppt-frame-viewport"><iframe id="ppt-current-frame" class="ppt-frame" title="当前页预览"></iframe><canvas id="ppt-presenter-ink" class="ppt-annotation-layer" aria-label="演讲标注层"></canvas></div></div><div class="ppt-stage-card" id="ppt-next-card"><div class="ppt-stage-label"><span>下一页</span><span id="ppt-next-label"></span></div><div class="ppt-frame-viewport"><iframe id="ppt-next-frame" class="ppt-frame ppt-next-frame" title="下一页预览"></iframe></div></div><div id="ppt-presenter-overview" class="ppt-presenter-overview" hidden><div class="ppt-overview-head"><strong>选择页面</strong><button id="ppt-overview-close" class="ppt-ui-btn" type="button">返回预览</button></div><div id="ppt-presenter-overview-grid" class="ppt-overview-grid"></div></div></div>
-      <div class="ppt-notes-card"><div class="ppt-notes-head"><div class="ppt-notes-label">标题</div><div id="ppt-notes-title" class="ppt-notes-title"></div><div class="ppt-purpose-block"><div class="ppt-notes-label">本页目的</div><div id="ppt-notes-purpose" class="ppt-purpose-copy"></div></div><div class="ppt-notes-draft-head"><div><div class="ppt-notes-label">草稿（备注）</div><div id="ppt-note-meta" class="ppt-note-meta"></div></div><span class="ppt-notes-tools"><span id="ppt-saved" class="ppt-saved">已保存</span><button id="ppt-note-smaller" class="ppt-ui-btn" type="button" title="缩小备注字号">A−</button><button id="ppt-note-larger" class="ppt-ui-btn" type="button" title="放大备注字号">A+</button></span></div></div><textarea id="ppt-note-editor" class="ppt-note-editor" spellcheck="false" aria-label="本页演讲备注"></textarea></div></div>
+      <div class="ppt-notes-card"><div class="ppt-notes-head"><div class="ppt-notes-label">标题</div><div id="ppt-notes-title" class="ppt-notes-title"></div><div class="ppt-purpose-block"><div class="ppt-notes-label">本页目的</div><div id="ppt-notes-purpose" class="ppt-purpose-copy"></div></div><div class="ppt-notes-draft-head"><div><div class="ppt-notes-label">草稿（备注）</div><div id="ppt-note-meta" class="ppt-note-meta"></div></div><span class="ppt-notes-tools"><button id="ppt-note-smaller" class="ppt-ui-btn" type="button" title="缩小备注字号">A−</button><button id="ppt-note-larger" class="ppt-ui-btn" type="button" title="放大备注字号">A+</button></span></div><div class="ppt-file-row"><span id="ppt-saved" role="status"></span><button type="button" class="ppt-ui-btn" id="ppt-connect-file">连接源文件</button></div></div><textarea id="ppt-note-editor" class="ppt-note-editor" spellcheck="false" aria-label="本页演讲备注"></textarea></div></div>
       <div class="ppt-presenter-bottom"><div class="ppt-time-dashboard"><div class="ppt-time-stat"><span class="ppt-time-label">已进行</span><strong id="ppt-clock" class="ppt-time-value">00:00</strong><span class="ppt-time-hint">总时长</span></div><div class="ppt-time-stat"><span class="ppt-time-label">本页</span><strong id="ppt-slide-clock" class="ppt-time-value">00:00</strong><span id="ppt-slide-plan" class="ppt-time-hint">计划 —</span></div><div id="ppt-slide-status-box" class="ppt-time-stat"><span id="ppt-slide-status-label" class="ppt-time-label">计划</span><strong id="ppt-slide-status" class="ppt-time-value">—</strong><span id="ppt-slide-status-hint" class="ppt-time-hint">未设置</span></div></div><div class="ppt-control-stack"><div class="ppt-controls"><button id="ppt-first" class="ppt-ui-btn" type="button">首页</button><button id="ppt-prev" class="ppt-ui-btn" type="button">上一页</button><button id="ppt-next" class="ppt-ui-btn" type="button">下一页</button><button id="ppt-last" class="ppt-ui-btn" type="button">尾页</button></div><div class="ppt-session-actions"><button id="ppt-timer-toggle" class="ppt-ui-btn" type="button">开始计时</button><button id="ppt-timer-reset" class="ppt-ui-btn" type="button">重置计时</button><button id="ppt-rehearsal" class="ppt-ui-btn" type="button">排练</button></div></div><div class="ppt-page-state"><strong id="ppt-page-count"></strong><span id="ppt-page-percent"></span></div></div>
       <div id="ppt-dialog" class="ppt-dialog" hidden><div class="ppt-dialog-panel" role="dialog" aria-modal="true"><div class="ppt-dialog-head"><div id="ppt-dialog-title" class="ppt-dialog-title"></div><button id="ppt-dialog-close" class="ppt-ui-btn" type="button">关闭</button></div><div id="ppt-dialog-body" class="ppt-dialog-body"></div></div></div>
     </div>`);
@@ -1727,7 +1858,7 @@ window.__pptPresenter=(()=>{
     document.getElementById('ppt-auto-toggle').onclick=toggleAutoAdvance;
     document.getElementById('ppt-note-smaller').onclick=()=>setNoteSize(noteSize-1);
     document.getElementById('ppt-note-larger').onclick=()=>setNoteSize(noteSize+1);
-    document.getElementById('ppt-note-editor').addEventListener('input',saveNote);
+    noteFile.mount();
     document.querySelectorAll('[data-ppt-tool]').forEach(button=>button.onclick=()=>setAnnotationTool(button.dataset.pptTool));
     document.getElementById('ppt-ink-clear').onclick=()=>clearAnnotations(true);
     const ink=document.getElementById('ppt-presenter-ink');
@@ -1754,12 +1885,8 @@ window.__pptPresenter=(()=>{
     document.getElementById('ppt-page-percent').textContent=`${Math.round(((idx+1)/total)*100)}%`;
     document.getElementById('ppt-first').disabled=idx===0;document.getElementById('ppt-prev').disabled=idx===0;document.getElementById('ppt-next').disabled=idx===total-1;
     document.getElementById('ppt-last').textContent=idx===total-1?'重新开始':'尾页';
-    if(renderedNoteId!==id){renderedNoteId=id;editor.value=loadNoteValue(id,idx,n);editor.scrollTop=0;document.getElementById('ppt-saved').textContent='已保存';}
+    if(renderedNoteId!==id){renderedNoteId=id;editor.value=noteFile.read(id,idx,n);editor.scrollTop=0;}
     if(presenterOverviewOn)buildPresenterOverview();requestAnimationFrame(fitPresenterFrames);renderTimer();updateSyncStatus();
-  }
-  function saveNote(){
-    const saved=document.getElementById('ppt-saved');saved.textContent='保存中…';saved.classList.remove('ppt-saved');clearTimeout(saveTimer);
-    saveTimer=setTimeout(()=>{localStorage.setItem(noteStorageKey(renderedNoteId),document.getElementById('ppt-note-editor').value);saved.textContent='已保存';saved.classList.add('ppt-saved');},300);
   }
   function setNoteSize(value,persist=true){noteSize=Math.max(14,Math.min(26,value));document.documentElement.style.setProperty('--ppt-note-size',`${noteSize}px`);if(persist)localStorage.setItem('guizang-ppt-note-size',String(noteSize));}
   function currentElapsed(){return elapsed+(timerRunning?Date.now()-timerStartedAt:0);}
@@ -1957,6 +2084,7 @@ window.__pptPresenter=(()=>{
     window.__setLowPowerMode?.(true,{persist:false});updateShell();armAutoAdvance();if(openAudience)reopenAudience();
   }
   function exitPresenter(){
+    noteFile.flush();
     if(rehearsalActive)finishRehearsal(false);else if(timerRunning){commitRunningTime();timerRunning=false;}togglePresenterOverview(false);emit({type:'bye'});audienceWindow=null;audienceOpenedAt=0;lastAckAt=0;lastAckIndex=-1;lastAckSeq=-1;mode='deck';document.body.classList.remove('ppt-presenter');document.title=originalTitle;window.__setLowPowerMode?.(lowPowerBeforePresenter,{persist:false});
   }
   function initAudience(){

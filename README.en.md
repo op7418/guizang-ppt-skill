@@ -186,6 +186,8 @@ Full spec in [`SKILL.md`](./SKILL.md).
 
 ## Presenter mode
 
+**Keep edits when copying a deck.** By default, edited notes stay in the browser. Open the local HTML in Chrome or Edge, enter presenter view, select **连接源文件** (Connect source file), choose the current deck and allow writes. This also syncs existing local drafts. Wait for **备注实时同步至 HTML** before copying or renaming the file. Reconnect after reopening to resume writes. Review notes before sharing because recipients can read them.
+
 Both templates ship with the same presenter runtime. Open a deck and press the bottom-right `P` to enter presenter view; the browser opens a clean audience window at the same time. Core features run entirely inside the local HTML and browser—no live-caption service, cloud relay, phone remote, or AI coaching service is required.
 
 **Presenter view example**
